@@ -1,0 +1,30 @@
+# Copy into the workspace root Cargo.toml, then add:
+#   [lints]
+#   workspace = true
+# to each member crate's Cargo.toml.
+#
+# For private workspaces that should never be published to crates.io, also set:
+#   [workspace.package]
+#   publish = false
+# and `publish.workspace = true` in each member crate.
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+
+# Prevent panics and unfinished placeholders in production paths.
+# Pair with assets/clippy.toml so #[test] / #[cfg(test)] stay ergonomic.
+unwrap_used = "deny"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+# Require an explicit `reason = "..."` on every #[allow(...)] / #[expect(...)].
+allow_attributes_without_reason = "deny"
+
+# Optional stricter rules (enable if your team avoids even invariant `.expect()`):
+# expect_used = "deny"
+# panic = "deny"

@@ -1,0 +1,12 @@
+# Place at the workspace root alongside Cargo.toml.
+# Exempts #[test] functions and #[cfg(test)] modules while keeping production
+# code strict under `unwrap_used = "deny"`.
+#
+# Note: Non-`#[test]` helper functions in `tests/*.rs` integration test crates
+# are not automatically covered by `allow-unwrap-in-tests`. Either use `.expect()`
+# in shared test helpers or add a module-level `#![allow(clippy::unwrap_used, reason = "...")]`
+# at the top of those integration test files.
+
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-print-in-tests = true

@@ -1,0 +1,4 @@
+interface:
+  display_name: "In Rust We Trust"
+  short_description: "Compiler-first Rust best practices, strict workspace lints, safe async/process patterns, and honest Cargo verification."
+  default_prompt: "Inspect this Rust repository with scripts/check_rust_repo.py doctor, enforce strict workspace lints and sound invariants, and verify changes honestly with scripts/check_rust_repo.py gate."
