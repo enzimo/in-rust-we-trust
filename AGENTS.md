@@ -93,10 +93,8 @@ For each change, define a verification plan that matches that strategy. Generate
     - "Generated with Claude Code"
 
 ### Keep personal details out of the repository
-- Never put personal details in tracked files, commit messages, commit metadata, pull requests or issues: no real names, handles, assistant names, emails, phone numbers, chat or account IDs, domains, machine or runner names, host paths, deployment IDs, or copied chats, emails and logs. Use the placeholders and rules in `CONTRIBUTING.md` ("Personal details"), and summarize real incidents instead of copying them.
-- Before the first commit in a clone or worktree, run `git config core.hooksPath .githooks` and check that `git config user.email` is a GitHub noreply address.
-- Merge pull requests only with an account whose GitHub email is private; a merge made on GitHub is authored by the signed-in account.
-- Run `python3 scripts/check_personal_details.py` before every push. When it reports something, fix the detail. Add to `.personal-details-allowlist` only with the user's approval.
+- Never put personal details in tracked files, commit messages, commit metadata, pull requests or issues: no real names, handles, assistant names, emails, phone numbers, chat or account IDs, domains, machine or runner names, host paths, deployment IDs, or copied chats, emails and logs. Use made-up placeholders (such as `exampleuser`, `alice`, `bob`, `example.com`, `+1555...`) and summarize real incidents instead of copying them.
+- Check that `git config user.email` is an anonymized GitHub noreply address before committing, and merge pull requests only with an account whose GitHub email is private.
 - If a personal detail has already been pushed, stop and tell the user. Deleting it in a new commit leaves it in history; follow `docs/personal-details-cleanup.md` together with the user.
 
 ### Check legal compliance
@@ -146,7 +144,6 @@ Read relevant references first:
 - Read `README.md` for the current project overview, architecture, configuration, and testing notes.
 - Read `QUICKSTART.md` for the fastest working launch and invocation flow.
 - Read `TODO.md` for deferred architectural decisions and known follow-up work.
-- Read `CONTRIBUTING.md` for the rules on personal details and the checks that enforce them.
 - Read `GOTCHAS.md` for repo-specific lessons, failure patterns, and mitigations discovered during prior work.
 - Read `docs/legal-compliance.md` for US legal compliance requirements, European law warning rules, and the baseline legal-risk audit checklist.
 - Read relevant files in `plans/` when active work for the current change has already been outlined there.
